@@ -1,6 +1,6 @@
 # PublicEye
 
-A full-stack MERN web application for reporting, tracking, and managing local civic issues with live GPS tagging, sequential tracking IDs (`PE-1001`), an AI support chatbot, and an admin analytics dashboard.
+A full-stack MERN web application for reporting, tracking, and managing local civic issues with live GPS tagging, sequential tracking IDs , an AI support chatbot, and an admin analytics dashboard.
 
 ## Tech Stack
 - **Frontend:** React (Vite), Tailwind CSS, React Router, Axios, Lucide Icons
