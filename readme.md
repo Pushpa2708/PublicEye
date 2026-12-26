@@ -1,54 +1,82 @@
 # PublicEye
 
-A full-stack MERN web application for reporting, tracking, and managing local civic issues with live GPS tagging, sequential tracking IDs , an AI support chatbot, and an admin analytics dashboard.
+PublicEye is a civic issue reporting and resolution platform that connects residents with their municipal teams. Residents can report neighborhood problems, follow progress using a tracking ID, and see public updates from the officers handling their reports. Municipal administrators get a shared workspace to review, prioritize, assign, and resolve those reports.
+
+## How It Works
+
+1. A resident creates an account and submits an issue with a category, description, location, and optional photo.
+2. PublicEye records the report and gives it a sequential tracking ID (for example, `PE-1001`).
+3. Municipal staff review the report, set its priority, assign an officer, and update its status.
+4. Each status change and public resolution remark is added to the report timeline, where the resident can follow it from **My Reports** or **Track an Issue**.
+
+## What You Can Do
+
+### Residents
+- Submit reports about local issues such as potholes, broken lights, garbage, or water problems.
+- Attach a photo and provide GPS coordinates or an address.
+- View submitted reports and their current status.
+- Track a report by its PublicEye tracking ID and read municipal updates.
+- Ask the support chatbot for help.
+
+### Municipal Administrators
+- Register with a municipal invite code and select a department.
+- View an operations overview with report totals, pending and in-progress counts, resolution rate, categories, and location hotspots.
+- Search and filter complaints by tracking ID or keywords, status, category, and priority.
+- Review citizen details, photos, map locations, and the complete status timeline.
+- Set priority, assign an officer, and publish status updates and resolution notes to the resident's tracker.
 
 ## Tech Stack
-- **Frontend:** React (Vite), Tailwind CSS, React Router, Axios, Lucide Icons
-- **Backend:** Node.js, Express.js, JWT, bcryptjs
-- **Database:** MongoDB Atlas & Mongoose
-- **Deployment:** Vercel (Client) & Render (Server)
+- **Frontend:** React, Vite, Tailwind CSS, React Router, Axios, Lucide
+- **Backend:** Node.js, Express, JWT authentication, bcryptjs
+- **Database:** MongoDB with Mongoose
+- **Image storage:** Cloudinary
+- **Optional AI support:** OpenAI-compatible chat completions API
+- **Deployment:** Vercel (client) and Render (server)
 
 ## Project Structure
+
 ```text
 PublicEye/
-├── client/   # React frontend
-└── server/   # Node.js + Express API
+├── client/   # React application
+└── server/   # Express API, MongoDB models, routes, and middleware
 ```
 
-## Quick Start
+## Run Locally
 
-### 1. Backend (`/server`)
-```bash
+### 1. Configure and run the API
+
+Start a MongoDB instance or use MongoDB Atlas. In PowerShell:
+
+```powershell
 cd server
+Copy-Item .env.example .env
+```
+
+Set `MONGODB_URI` and a long, unique `JWT_SECRET` in `server/.env`. Set a private `ADMIN_INVITE_CODE` for municipal admin sign-up; replace the example value before sharing or deploying the application. For report photo uploads, configure `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET`. To enable chatbot responses, configure `OPENAI_API_KEY`.
+
+```powershell
 npm install
-```
-Create a `.env` file in `/server`:
-```env
-PORT=5000
-MONGO_URI=your_mongodb_atlas_uri
-JWT_SECRET=your_jwt_secret
-AI_API_KEY=your_ai_api_key
-```
-Run the server:
-```bash
 npm run dev
 ```
 
-### 2. Frontend (`/client`)
-```bash
+The API runs at `http://localhost:5000` by default.
+
+### 2. Configure and run the client
+
+In another terminal:
+
+```powershell
 cd client
+Copy-Item .env.example .env
 npm install
-```
-Create a `.env` file in `/client`:
-```env
-VITE_API_URL=http://localhost:5000/api
-```
-Run the client:
-```bash
 npm run dev
 ```
+
+The client runs at the Vite URL shown in the terminal (normally `http://localhost:5173`). Set `VITE_API_URL` if the API is hosted at a different address; it should include `/api`.
 
 ## Deployment
-- **Database:** Create a free M0 cluster on MongoDB Atlas and allow network access (`0.0.0.0/0`).
-- **Backend:** Deploy `/server` as a Web Service on Render (`node server.js`) with the `.env` variables above.
-- **Frontend:** Deploy `/client` on Vercel (Vite preset) and set `VITE_API_URL` to your Render URL.
+
+- **Database:** Configure a MongoDB Atlas connection and set `MONGODB_URI` on the API host.
+- **Backend:** Deploy `server/` as a Render web service using `npm install` and `npm start`. Configure `JWT_SECRET`, `ADMIN_INVITE_CODE`, `CORS_ORIGIN`, and any Cloudinary or AI settings in the host's environment variables.
+- **Frontend:** Deploy `client/` to Vercel using `npm run build` and the `dist` output directory. Set `VITE_API_URL` to the deployed API URL ending in `/api`.
+- Use a private, unique invite code in deployed environments; do not reuse development values.
